@@ -24,6 +24,8 @@ private:
     bool handleAdd();
     bool handleCommit();
     bool handleLog();
+    bool handleBranch();
+    bool handleCheckout();
     void printUsage() const;
 };
 

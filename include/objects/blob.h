@@ -20,6 +20,12 @@ public:
      */
     std::string hash() const;
 
+    /**
+     * Parses a raw serialized blob back into the original file content.
+     * Strips the 'blob <size>\0' header.
+     */
+    static std::optional<std::string> parse(const std::string& raw_content);
+
 private:
     std::string content_;
 };

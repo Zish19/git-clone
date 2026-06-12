@@ -6,6 +6,8 @@
 #include "commands/add_command.h"
 #include "commands/commit_command.h"
 #include "commands/log_command.h"
+#include "commands/branch_command.h"
+#include "commands/checkout_command.h"
 
 #include <iostream>
 
@@ -35,6 +37,10 @@ bool CommandParser::execute() {
         return handleCommit();
     } else if (command == "log") {
         return handleLog();
+    } else if (command == "branch") {
+        return handleBranch();
+    } else if (command == "checkout") {
+        return handleCheckout();
     } else {
         std::cerr << "Unknown command: " << command << "\n";
         printUsage();
@@ -131,13 +137,47 @@ bool CommandParser::handleLog() {
     return log_cmd.execute();
 }
 
+bool CommandParser::handleBranch() {
+    repository::Repository repo;
+    if (!repo.exists()) {
+        std::cerr << "Error: Not a GitClone++ repository.\nRun `mygit init` first.\n";
+        return false;
+    }
+
+    commands::BranchCommand branch_cmd;
+    if (args_.size() >= 3) {
+        return branch_cmd.execute(args_[2]); // branch name
+    } else {
+        return branch_cmd.execute(std::nullopt); // list branches
+    }
+}
+
+bool CommandParser::handleCheckout() {
+    repository::Repository repo;
+    if (!repo.exists()) {
+        std::cerr << "Error: Not a GitClone++ repository.\nRun `mygit init` first.\n";
+        return false;
+    }
+
+    if (args_.size() < 3) {
+        std::cerr << "Error: checkout requires a branch name.\nUsage: mygit checkout <branch>\n";
+        return false;
+    }
+
+    const std::string& branch_name = args_[2];
+    commands::CheckoutCommand checkout_cmd;
+    return checkout_cmd.execute(branch_name);
+}
+
 void CommandParser::printUsage() const {
     std::cout << "Usage:\n"
               << "  mygit init\n"
               << "  mygit hash-object <file>\n"
               << "  mygit add <file|.>\n"
               << "  mygit commit -m \"<message>\"\n"
-              << "  mygit log\n";
+              << "  mygit log\n"
+              << "  mygit branch [<name>]\n"
+              << "  mygit checkout <branch>\n";
 }
 
 } // namespace mygit::cli

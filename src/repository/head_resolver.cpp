@@ -9,11 +9,10 @@ std::string HeadResolver::getCurrentRef() const {
     std::filesystem::path head_path = std::filesystem::path(".git") / "HEAD";
     auto content_opt = utils::readFile(head_path);
     if (!content_opt) {
-        return "refs/heads/main"; // fallback if something is corrupted
+        throw std::runtime_error("fatal: not a git repository (or any of the parent directories): .git");
     }
 
     std::string content = content_opt.value();
-    // Trim newlines
     content.erase(content.find_last_not_of(" \n\r\t") + 1);
 
     const std::string prefix = "ref: ";
@@ -21,12 +20,23 @@ std::string HeadResolver::getCurrentRef() const {
         return content.substr(prefix.length());
     }
     
-    // In detached HEAD state, it just contains a hash.
-    // We assume non-detached state for Day 3.
-    return "refs/heads/main";
+    if (content.length() == 40) {
+        return content; // detached HEAD returns the hash
+    }
+    
+    throw std::runtime_error("fatal: invalid HEAD format");
+}
+
+bool HeadResolver::isDetached() const {
+    std::string ref = getCurrentRef();
+    return ref.length() == 40 && ref.find("refs/heads/") == std::string::npos;
 }
 
 std::optional<std::string> HeadResolver::getCurrentCommit() const {
+    if (isDetached()) {
+        return getCurrentRef(); // it's already a hash
+    }
+
     std::string current_ref = getCurrentRef();
     std::filesystem::path ref_path = std::filesystem::path(".git") / current_ref;
 

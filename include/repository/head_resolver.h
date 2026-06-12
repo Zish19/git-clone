@@ -20,6 +20,11 @@ public:
     std::optional<std::string> getCurrentCommit() const;
 
     /**
+     * Checks if HEAD is detached (points to a commit hash instead of a branch ref).
+     */
+    bool isDetached() const;
+
+    /**
      * Writes the new commit hash to the currently active branch ref.
      */
     bool updateRef(const std::string& hash);

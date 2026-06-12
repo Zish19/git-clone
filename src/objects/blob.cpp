@@ -16,4 +16,11 @@ std::string Blob::hash() const {
     return hashing::SHA1Hasher::hash(serialized);
 }
 
+std::optional<std::string> Blob::parse(const std::string& raw_content) {
+    size_t null_pos = raw_content.find('\0');
+    if (null_pos == std::string::npos) return std::nullopt;
+
+    return raw_content.substr(null_pos + 1);
+}
+
 } // namespace mygit::objects

@@ -27,6 +27,16 @@ public:
      */
     std::string hash() const;
 
+    /**
+     * Parses a raw serialized tree back into a Tree object.
+     */
+    static std::optional<Tree> parse(const std::string& raw_content);
+
+    /**
+     * Gets the parsed entries.
+     */
+    const std::vector<index::IndexEntry>& getEntries() const { return entries_; }
+
 private:
     std::vector<index::IndexEntry> entries_;
 };
