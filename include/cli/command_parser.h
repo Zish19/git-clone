@@ -26,6 +26,7 @@ private:
     bool handleLog();
     bool handleBranch();
     bool handleCheckout();
+    bool handleStatus();
     void printUsage() const;
 };
 

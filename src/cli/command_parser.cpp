@@ -8,6 +8,7 @@
 #include "commands/log_command.h"
 #include "commands/branch_command.h"
 #include "commands/checkout_command.h"
+#include "commands/status_command.h"
 
 #include <iostream>
 
@@ -41,6 +42,8 @@ bool CommandParser::execute() {
         return handleBranch();
     } else if (command == "checkout") {
         return handleCheckout();
+    } else if (command == "status") {
+        return handleStatus();
     } else {
         std::cerr << "Unknown command: " << command << "\n";
         printUsage();
@@ -169,6 +172,17 @@ bool CommandParser::handleCheckout() {
     return checkout_cmd.execute(branch_name);
 }
 
+bool CommandParser::handleStatus() {
+    repository::Repository repo;
+    if (!repo.exists()) {
+        std::cerr << "Error: Not a GitClone++ repository.\nRun `mygit init` first.\n";
+        return false;
+    }
+
+    commands::StatusCommand status_cmd;
+    return status_cmd.execute();
+}
+
 void CommandParser::printUsage() const {
     std::cout << "Usage:\n"
               << "  mygit init\n"
@@ -177,7 +191,8 @@ void CommandParser::printUsage() const {
               << "  mygit commit -m \"<message>\"\n"
               << "  mygit log\n"
               << "  mygit branch [<name>]\n"
-              << "  mygit checkout <branch>\n";
+              << "  mygit checkout <branch>\n"
+              << "  mygit status\n";
 }
 
 } // namespace mygit::cli

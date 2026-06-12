@@ -20,6 +20,7 @@ set(SOURCES
     src/commands/log_command.cpp
     src/commands/branch_command.cpp
     src/commands/checkout_command.cpp
+    src/commands/status_command.cpp
     src/index/index_manager.cpp
     src/repository/repository.cpp
     src/repository/head_resolver.cpp
