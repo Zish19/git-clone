@@ -15,6 +15,8 @@ include_directories(include)
 set(SOURCES
     src/main.cpp
     src/cli/command_parser.cpp
+    src/commands/add_command.cpp
+    src/index/index_manager.cpp
     src/repository/repository.cpp
     src/hashing/sha1.cpp
     src/objects/blob.cpp

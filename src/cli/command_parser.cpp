@@ -3,6 +3,7 @@
 #include "objects/blob.h"
 #include "storage/object_store.h"
 #include "utils/file_utils.h"
+#include "commands/add_command.h"
 
 #include <iostream>
 
@@ -26,6 +27,8 @@ bool CommandParser::execute() {
         return handleInit();
     } else if (command == "hash-object") {
         return handleHashObject();
+    } else if (command == "add") {
+        return handleAdd();
     } else {
         std::cerr << "Unknown command: " << command << "\n";
         printUsage();
@@ -43,6 +46,12 @@ bool CommandParser::handleInit() {
 }
 
 bool CommandParser::handleHashObject() {
+    repository::Repository repo;
+    if (!repo.exists()) {
+        std::cerr << "Error: Not a GitClone++ repository.\nRun `mygit init` first.\n";
+        return false;
+    }
+
     if (args_.size() < 2) {
         std::cerr << "Error: hash-object requires a file path.\n";
         printUsage();
@@ -70,10 +79,29 @@ bool CommandParser::handleHashObject() {
     }
 }
 
+bool CommandParser::handleAdd() {
+    repository::Repository repo;
+    if (!repo.exists()) {
+        std::cerr << "Error: Not a GitClone++ repository.\nRun `mygit init` first.\n";
+        return false;
+    }
+
+    if (args_.size() < 2) {
+        std::cerr << "Error: add requires a file path or '.'.\n";
+        printUsage();
+        return false;
+    }
+
+    const std::string& target = args_[1];
+    commands::AddCommand add_cmd;
+    return add_cmd.execute(target);
+}
+
 void CommandParser::printUsage() const {
     std::cout << "Usage:\n"
               << "  mygit init\n"
-              << "  mygit hash-object <file>\n";
+              << "  mygit hash-object <file>\n"
+              << "  mygit add <file|.>\n";
 }
 
 } // namespace mygit::cli
