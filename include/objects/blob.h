@@ -2,6 +2,7 @@
 #define GITCLONE_OBJECTS_BLOB_H
 
 #include <string>
+#include <optional>
 
 namespace mygit::objects {
 

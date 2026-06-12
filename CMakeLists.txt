@@ -5,9 +5,6 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-# Find OpenSSL
-find_package(OpenSSL REQUIRED)
-
 # Include directories
 include_directories(include)
 
@@ -34,6 +31,3 @@ set(SOURCES
 
 # Add executable
 add_executable(mygit ${SOURCES})
-
-# Link OpenSSL
-target_link_libraries(mygit PRIVATE OpenSSL::Crypto)

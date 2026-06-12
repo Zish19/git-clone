@@ -1,0 +1,3 @@
+C:/Users/Shivam Kumar/Desktop/Git-Clone/build/CMakeFiles/mygit.dir
+C:/Users/Shivam Kumar/Desktop/Git-Clone/build/CMakeFiles/ALL_BUILD.dir
+C:/Users/Shivam Kumar/Desktop/Git-Clone/build/CMakeFiles/ZERO_CHECK.dir

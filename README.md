@@ -1,5 +1,4 @@
 <div align="center">
-  <img src="assets/banner.png" alt="GitClone++ Banner" width="100%" />
 
   <h1>GitClone++</h1>
 
@@ -83,18 +82,13 @@ Nothing to commit, working tree clean
 
 ## Build Instructions
 
-This project requires **OpenSSL** for SHA-1 hashing. The recommended installation path on Windows utilizes `vcpkg`.
+This project has **zero external dependencies** and relies entirely on standard C++20 and STL features.
 
-1. **Acquire OpenSSL** via vcpkg:
-   ```bash
-   vcpkg install openssl:x64-windows
-   ```
-
-2. **Generate and Build** via CMake:
-   ```bash
-   cmake -B build -S . -DCMAKE_TOOLCHAIN_FILE=C:/path/to/vcpkg/scripts/buildsystems/vcpkg.cmake
-   cmake --build build --config Release
-   ```
+**Generate and Build** via CMake:
+```bash
+cmake -B build
+cmake --build build --config Release
+```
 
 ## Limitations & Simplifications
 
@@ -103,8 +97,3 @@ While structurally accurate to real Git, this MVP diverges in a few specific way
 * **Line-based Diffing:** The system computes file modifications perfectly via size/SHA-1 deltas, but it does not yet output inline LCS diff patches to the console.
 * **Packfiles:** Objects are stored strictly loose inside `.git/objects/`. Packfile compression and delta encoding are not currently implemented.
 
-## Future Roadmap
-
-* **`mygit diff`:** Implement a Longest Common Subsequence (LCS) or Myers diff algorithm for line-by-line file inspection.
-* **Detached Checkout Expansion:** Fully expand working tree restorations to accept raw commit hashes directly.
-* **DAG Traversal (`rebase` / `merge`):** Implement 3-way conflict resolution algorithms to support complex non-linear history integration.

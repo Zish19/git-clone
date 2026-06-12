@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="C:\Users\Shivam Kumar\Desktop\Git-Clone\src\main.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\Shivam Kumar\Desktop\Git-Clone\src\cli\command_parser.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\Shivam Kumar\Desktop\Git-Clone\src\commands\add_command.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\Shivam Kumar\Desktop\Git-Clone\src\commands\commit_command.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\Shivam Kumar\Desktop\Git-Clone\src\commands\log_command.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\Shivam Kumar\Desktop\Git-Clone\src\commands\branch_command.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\Shivam Kumar\Desktop\Git-Clone\src\commands\checkout_command.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\Shivam Kumar\Desktop\Git-Clone\src\commands\status_command.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\Shivam Kumar\Desktop\Git-Clone\src\index\index_manager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\Shivam Kumar\Desktop\Git-Clone\src\repository\repository.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\Shivam Kumar\Desktop\Git-Clone\src\repository\head_resolver.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\Shivam Kumar\Desktop\Git-Clone\src\hashing\sha1.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\Shivam Kumar\Desktop\Git-Clone\src\objects\blob.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\Shivam Kumar\Desktop\Git-Clone\src\objects\tree.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\Shivam Kumar\Desktop\Git-Clone\src\objects\commit.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\Shivam Kumar\Desktop\Git-Clone\src\storage\object_store.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\Shivam Kumar\Desktop\Git-Clone\src\utils\file_utils.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\Shivam Kumar\Desktop\Git-Clone\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{33F05DCF-9EAF-3413-B18B-35E66CD24E84}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

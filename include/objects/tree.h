@@ -4,6 +4,7 @@
 #include "index/index_manager.h"
 #include <string>
 #include <vector>
+#include <optional>
 
 namespace mygit::objects {
 

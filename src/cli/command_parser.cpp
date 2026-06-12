@@ -148,8 +148,8 @@ bool CommandParser::handleBranch() {
     }
 
     commands::BranchCommand branch_cmd;
-    if (args_.size() >= 3) {
-        return branch_cmd.execute(args_[2]); // branch name
+    if (args_.size() >= 2) {
+        return branch_cmd.execute(args_[1]); // branch name
     } else {
         return branch_cmd.execute(std::nullopt); // list branches
     }
@@ -162,12 +162,12 @@ bool CommandParser::handleCheckout() {
         return false;
     }
 
-    if (args_.size() < 3) {
+    if (args_.size() < 2) {
         std::cerr << "Error: checkout requires a branch name.\nUsage: mygit checkout <branch>\n";
         return false;
     }
 
-    const std::string& branch_name = args_[2];
+    const std::string& branch_name = args_[1];
     commands::CheckoutCommand checkout_cmd;
     return checkout_cmd.execute(branch_name);
 }
