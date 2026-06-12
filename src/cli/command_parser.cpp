@@ -4,6 +4,8 @@
 #include "storage/object_store.h"
 #include "utils/file_utils.h"
 #include "commands/add_command.h"
+#include "commands/commit_command.h"
+#include "commands/log_command.h"
 
 #include <iostream>
 
@@ -29,6 +31,10 @@ bool CommandParser::execute() {
         return handleHashObject();
     } else if (command == "add") {
         return handleAdd();
+    } else if (command == "commit") {
+        return handleCommit();
+    } else if (command == "log") {
+        return handleLog();
     } else {
         std::cerr << "Unknown command: " << command << "\n";
         printUsage();
@@ -97,11 +103,41 @@ bool CommandParser::handleAdd() {
     return add_cmd.execute(target);
 }
 
+bool CommandParser::handleCommit() {
+    repository::Repository repo;
+    if (!repo.exists()) {
+        std::cerr << "Error: Not a GitClone++ repository.\nRun `mygit init` first.\n";
+        return false;
+    }
+
+    if (args_.size() < 3 || args_[1] != "-m") {
+        std::cerr << "Error: commit requires a message.\nUsage: mygit commit -m \"<message>\"\n";
+        return false;
+    }
+
+    const std::string& message = args_[2];
+    commands::CommitCommand commit_cmd;
+    return commit_cmd.execute(message);
+}
+
+bool CommandParser::handleLog() {
+    repository::Repository repo;
+    if (!repo.exists()) {
+        std::cerr << "Error: Not a GitClone++ repository.\nRun `mygit init` first.\n";
+        return false;
+    }
+
+    commands::LogCommand log_cmd;
+    return log_cmd.execute();
+}
+
 void CommandParser::printUsage() const {
     std::cout << "Usage:\n"
               << "  mygit init\n"
               << "  mygit hash-object <file>\n"
-              << "  mygit add <file|.>\n";
+              << "  mygit add <file|.>\n"
+              << "  mygit commit -m \"<message>\"\n"
+              << "  mygit log\n";
 }
 
 } // namespace mygit::cli

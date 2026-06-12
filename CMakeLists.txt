@@ -16,10 +16,15 @@ set(SOURCES
     src/main.cpp
     src/cli/command_parser.cpp
     src/commands/add_command.cpp
+    src/commands/commit_command.cpp
+    src/commands/log_command.cpp
     src/index/index_manager.cpp
     src/repository/repository.cpp
+    src/repository/head_resolver.cpp
     src/hashing/sha1.cpp
     src/objects/blob.cpp
+    src/objects/tree.cpp
+    src/objects/commit.cpp
     src/storage/object_store.cpp
     src/utils/file_utils.cpp
 )

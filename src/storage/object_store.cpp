@@ -6,7 +6,10 @@
 namespace mygit::storage {
 
 bool ObjectStore::store(const objects::Blob& blob) {
-    std::string hash = blob.hash();
+    return store(blob.hash(), blob.serialize());
+}
+
+bool ObjectStore::store(const std::string& hash, const std::string& serialized_content) {
     if (hash.length() != 40) {
         return false;
     }
@@ -23,8 +26,8 @@ bool ObjectStore::store(const objects::Blob& blob) {
         return true; // Already stored
     }
 
-    // Attempt to write the binary blob
-    if (!utils::writeBinaryFile(target_path, blob.serialize())) {
+    // Attempt to write the binary object
+    if (!utils::writeBinaryFile(target_path, serialized_content)) {
         return false;
     }
 

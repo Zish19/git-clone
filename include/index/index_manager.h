@@ -44,6 +44,11 @@ public:
      */
     std::optional<std::string> getHash(const std::string& filepath) const;
 
+    /**
+     * Returns all index entries.
+     */
+    const std::vector<IndexEntry>& getEntries() const { return entries_; }
+
 private:
     std::vector<IndexEntry> entries_;
 };

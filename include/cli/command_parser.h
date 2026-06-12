@@ -22,6 +22,8 @@ private:
     bool handleInit();
     bool handleHashObject();
     bool handleAdd();
+    bool handleCommit();
+    bool handleLog();
     void printUsage() const;
 };
 
