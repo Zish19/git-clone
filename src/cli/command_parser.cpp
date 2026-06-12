@@ -1,0 +1,79 @@
+#include "cli/command_parser.h"
+#include "repository/repository.h"
+#include "objects/blob.h"
+#include "storage/object_store.h"
+#include "utils/file_utils.h"
+
+#include <iostream>
+
+namespace mygit::cli {
+
+CommandParser::CommandParser(int argc, char* argv[]) {
+    for (int i = 1; i < argc; ++i) {
+        args_.push_back(argv[i]);
+    }
+}
+
+bool CommandParser::execute() {
+    if (args_.empty()) {
+        printUsage();
+        return false;
+    }
+
+    const std::string& command = args_[0];
+
+    if (command == "init") {
+        return handleInit();
+    } else if (command == "hash-object") {
+        return handleHashObject();
+    } else {
+        std::cerr << "Unknown command: " << command << "\n";
+        printUsage();
+        return false;
+    }
+}
+
+bool CommandParser::handleInit() {
+    repository::Repository repo;
+    if (repo.init()) {
+        std::cout << "Initialized empty GitClone++ repository" << std::endl;
+        return true;
+    }
+    return false;
+}
+
+bool CommandParser::handleHashObject() {
+    if (args_.size() < 2) {
+        std::cerr << "Error: hash-object requires a file path.\n";
+        printUsage();
+        return false;
+    }
+
+    const std::string& file_path = args_[1];
+
+    auto content = utils::readFile(file_path);
+    if (!content) {
+        std::cerr << "Error: Could not read file: " << file_path << "\n";
+        return false;
+    }
+
+    objects::Blob blob(content.value());
+    storage::ObjectStore store;
+
+    if (store.store(blob)) {
+        std::cout << "Stored blob\n";
+        std::cout << "SHA1: " << blob.hash() << std::endl;
+        return true;
+    } else {
+        std::cerr << "Error: Failed to store object.\n";
+        return false;
+    }
+}
+
+void CommandParser::printUsage() const {
+    std::cout << "Usage:\n"
+              << "  mygit init\n"
+              << "  mygit hash-object <file>\n";
+}
+
+} // namespace mygit::cli

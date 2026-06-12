@@ -1,0 +1,29 @@
+cmake_minimum_required(VERSION 3.20)
+project(GitClonePP VERSION 1.0.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+# Find OpenSSL
+find_package(OpenSSL REQUIRED)
+
+# Include directories
+include_directories(include)
+
+# Source files
+set(SOURCES
+    src/main.cpp
+    src/cli/command_parser.cpp
+    src/repository/repository.cpp
+    src/hashing/sha1.cpp
+    src/objects/blob.cpp
+    src/storage/object_store.cpp
+    src/utils/file_utils.cpp
+)
+
+# Add executable
+add_executable(mygit ${SOURCES})
+
+# Link OpenSSL
+target_link_libraries(mygit PRIVATE OpenSSL::Crypto)
